@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KLÜB Academy — Abra sua primeira clínica</title>
+  <meta name="description" content="Cursos e mentoria para dentistas que vão abrir sua primeira clínica. Assessoria completa: estratégia, estrutura, marketing e finanças.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--brand:#7aa23b;--brand-2:#9fc660;--ink:#0c0f14;--muted:#707784;--bg:#f6f8fb}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;background:var(--bg);color:var(--ink);overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,90vw);margin:0 auto}
+    /* NAV */
+    .nav{position:fixed;inset:0 0 auto 0;height:70px;display:flex;align-items:center;z-index:50;backdrop-filter:blur(10px);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;width:min(1200px,90vw);margin:0 auto;padding:8px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .brand img{height:40px}
+    .nav-links{display:flex;gap:26px}
+    .nav-links a{font-weight:700;color:#3a3f45;opacity:.9}
+    .nav-links a.active{color:var(--brand)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;border:1px solid rgba(0,0,0,.06);background:var(--brand);color:#fff;font-weight:800;box-shadow:0 12px 18px -12px var(--brand);transition:.2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-ghost{background:#fff;color:#0b0f14}
+    /* HERO */
+    header.hero{position:relative;min-height:92vh;display:grid;place-items:center;padding-top:70px;overflow:hidden}
+    canvas#particles{position:absolute;inset:0;z-index:0}
+    .hero-wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;border:1px solid #e9edf3;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);font-size:12px;color:#4c5259}
+    .hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:14px 0 10px;font-weight:900}
+    .hero h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:clamp(16px,2.8vw,20px);color:#4d545c;max-width:58ch}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .floating{position:absolute;inset:auto -60px -60px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(ellipse at 30% 30%,rgba(122,162,59,.45),transparent 60%);filter:blur(30px);opacity:.6;animation:float 10s ease-in-out infinite}
+    @keyframes float{50%{transform:translate(-10px,12px) scale(1.04)}}
+    .hero-card{position:relative;border-radius:28px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.55));box-shadow:0 10px 30px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.06);backdrop-filter:blur(10px)}
+    /* BANNER CAROUSEL */
+    .banner{margin-top:24px;border-radius:22px;overflow:hidden;position:relative}
+    .banner-track{display:flex;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+    .banner-slide{min-width:100%;height:420px;position:relative}
+    .banner-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .banner-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+    .banner-dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#ffffff7a;cursor:pointer}
+    .banner-dots button.active{background:var(--brand)}
+    /* MODULES */
+    section{padding:96px 0;position:relative}
+    .title{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:0 0 10px;font-weight:900}
+    .subtitle{color:#616973;max-width:70ch}
+    .track{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+    .card{border:1px solid #e8edf3;background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 30px -18px rgba(0,0,0,.18);transform-style:preserve-3d;transition:transform .15s}
+    .card:hover{transform:rotateX(4deg) rotateY(-4deg) translateY(-2px)}
+    .card .icon{height:56px;width:56px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%, var(--brand), var(--brand-2));color:#fff;box-shadow:0 12px 30px -18px var(--brand)}
+    /* VIDEO HUB */
+    .tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+    .tab{padding:10px 14px;border:1px solid #e8edf3;border-radius:14px;background:#fff;cursor:pointer;font-weight:700}
+    .tab.active{background:var(--brand);color:#fff;border-color:transparent}
+    .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .video-grid iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:14px;box-shadow:0 12px 24px -16px rgba(0,0,0,.35)}
+    /* PRICING + CTA */
+    .pricing{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+    .price-card{position:relative;overflow:hidden}
+    .ribbon{position:absolute;top:16px;right:-36px;transform:rotate(35deg);background:var(--brand);color:#fff;font-weight:800;padding:6px 40px;border-radius:8px}
+    .big{font-size:40px;font-weight:900}
+    /* FAQ */
+    .faq{display:grid;gap:12px;margin-top:18px}
+    .acc{border-radius:16px;border:1px solid #e8edf3;background:#fff}
+    .acc summary{list-style:none;padding:16px 18px;cursor:pointer;font-weight:800}
+    .acc[open] summary{color:var(--brand)}
+    .acc p{padding:0 18px 18px;margin:0;color:#4d545c}
+    /* STRIP */
+    .strip{position:relative;background:linear-gradient(90deg, var(--brand), var(--brand-2));color:#fff;border-radius:28px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 18px 40px -26px var(--brand)}
+    .strip .btn{background:#fff;color:#1b1f24;border:0;box-shadow:none}
+    /* STICKY BAR */
+    .sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#0c0f14;color:#fff;padding:10px 16px;border-radius:999px;display:flex;gap:14px;align-items:center;z-index:60;box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
+    .sticky .btn{padding:10px 16px;border-radius:999px}
+    /* FOOTER */
+    footer{background:#0b0f14;color:#cfd6df;padding:60px 0 30px;margin-top:80px}
+    footer .cols{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:30px}
+    footer a{color:#cfd6df;opacity:.9}
+    .credits{opacity:.7;border-top:1px solid #ffffff12;padding-top:16px;margin-top:22px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    /* REVEAL / UTIL */
+    .reveal{opacity:0;transform:translateY(30px)}
+    .visible{opacity:1;transform:translateY(0);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+    @media (max-width:980px){.hero-wrap{grid-template-columns:1fr}.track{grid-template-columns:1fr 1fr}.video-grid{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:1fr}.banner-slide{height:300px}}
+    @media (max-width:640px){.nav-links{display:none}.track{grid-template-columns:1fr}.video-grid{grid-template-columns:1fr}.strip{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="Logo%20Klub.png.png" alt="KLÜB"/>
+        <span>KLÜB Academy</span>
+      </a>
+      <div class="nav-links">
+        <a href="#curso">O Curso</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#mentoria">Assessoria</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://www.instagram.com/klubodontologia/" target="_blank" class="pill">Instagram</a>
+      </div>
+      <a class="btn" href="#inscricao">Quero abrir minha clínica</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <canvas id="particles"></canvas>
+    <div class="container hero-wrap">
+      <div>
+        <span class="badge">Curso + Mentoria • Para dentistas</span>
+        <h1>Abra sua <span class="grad">primeira clínica</span> com segurança e lucro.</h1>
+        <p>O Odonto 360º é um programa completo criado por Carlos Emílio Silva e Marcela Dias com o selo KLÜB Odontologia Inteligente, voltado para dentistas que desejam abrir, estruturar e expandir suas clínicas odontológicas com segurança e rentabilidade.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://wa.me/5511999999999?text=Olá%20KLÜB%20Academy,%20tenho%20interesse%20no%20curso!" target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+          <a class="btn btn-ghost" href="#videos">Ver vídeos</a>
+        </div>
+        <div class="track" style="margin-top:18px">
+          <div class="card" data-tilt>
+            <div class="icon">📈</div>
+            <h4>Plano financeiro</h4>
+            <p>Modelos prontos de CAPEX/OPEX, precificação e metas.</p>
+          </div>
+          <div class="card" data-tilt>
+            <div class="icon">🧑‍⚕️</div>
+            <h4>Equipe e processos</h4>
+            <p>Rotinas, checklist de abertura e padrões de atendimento.</p>
+          </div>
+          <div class="card" data-tilt>
+            <div class="icon">🚀</div>
+            <h4>Marketing inteligente</h4>
+            <p>Captação digital + parcerias locais com previsibilidade.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card">
+          <div class="floating"></div>
+          <h3 style="margin:0 0 6px">Marcela e Carlos</h3>
+          <p style="margin:0;color:#5d6b7a">Conheça nossos fundadores.</p>
+          <div class="banner reveal" id="banner">
+            <div class="banner-track" id="bannerTrack">
+              <div class="banner-slide"><img src="Marcela e Carlos00026.jpg"> </div>
+            </div>
+            <div class="banner-dots" id="bannerDots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ESTRUTURA DO PROGRAMA -->
+<section id="estrutura">
+  <div class="container">
+    <h2 class="title">Estrutura do Programa</h2>
+    <p class="subtitle">O conteúdo é dividido em módulos progressivos, cobrindo todas as áreas críticas de uma clínica de sucesso.</p>
+
+    <div class="faq reveal" style="margin-top:24px">
+      <details class="acc"><summary><b>Módulo 1 – Introdução e Visão Geral</b></summary>
+        <p>Filosofia da KLÜB e princípios da odontologia moderna.<br>
+        Como a odontologia se conecta à nova economia e inovação digital.<br>
+        A importância da mentalidade empreendedora para o dentista.<br>
+        Canal exclusivo de suporte via WhatsApp para dúvidas e interação com especialistas.</p>
+      </details>
+
+      <details class="acc"><summary><b>Módulo 2 – Ponto e Tipos de Clínica</b></summary>
+        <p>Como escolher o ponto ideal e o público-alvo (classes A/B, C/D, clínicas premium e de bairro).<br>
+        Diferença entre clínicas de rua, edifícios comerciais e shoppings.<br>
+        Como criar uma marca e logomarca profissional.<br>
+        Importância do registro de marca no INPI e erros comuns a evitar.</p>
+      </details>
+
+      <details class="acc"><summary><b>Módulo 3 – Aspectos Legais e Estrutura Física</b></summary>
+        <p>Obrigações legais e registro no CRO.<br>
+        Regularização com Vigilância Sanitária e prefeitura.<br>
+        Gerenciamento de obras, estrutura física e estilos de clínicas.<br>
+        Como alinhar conforto, funcionalidade e estética.</p>
+      </details>
+
+      <details class="acc"><summary><b>Módulo 4 – Organização e Operação</b></summary>
+        <p>Estruturação dos departamentos: financeiro, RH, marketing e atendimento.<br>
+        Rotinas operacionais de sucesso e uso de softwares de gestão.<br>
+        Cadastramento de pacientes e reuniões semanais.<br>
+        Padronização de uniformes e postura profissional.</p>
+      </details>
+
+      <details class="acc"><summary><b>Módulo 5 – Vendas, Custos e Lucro</b></summary>
+        <p>Como transformar o dentista em vendedor consultivo.<br>
+        Técnicas de vendas e gatilhos mentais éticos.<br>
+        Precificação, planos odontológicos e ticket médio.<br>
+        Financiamento de tratamentos e gestão de indicadores financeiros.</p>
+      </details>
+
+      <details class="acc"><summary><b>Módulo 6 – Gestão de Pessoas</b></summary>
+        <p>A importância da equipe como base do negócio.<br>
+        Funções e responsabilidades da recepção, dentistas e auxiliares.<br>
+        Estrutura por setores e como criar um ambiente de alta performance.</p>
+      </details>
+
+      <details class="acc"><summary><b>Módulo 7 – Marketing e Divulgação</b></summary>
+        <p>Diferença entre marketing e propaganda odontológica.<br>
+        Aplicação do código de ética em campanhas.<br>
+        Criação de campanhas e ações de marketing contínuas.<br>
+        Uso de canais como Google, Instagram e WhatsApp Business.</p>
+      </details>
+
+      <details class="acc"><summary><b>Módulo 8 – Internet e Redes Sociais</b></summary>
+        <p>Como posicionar a clínica no mundo digital.<br>
+        Criação de site institucional e otimização no Google Meu Negócio.<br>
+        Estratégias para tráfego orgânico e captação local.</p>
+      </details>
+
+      <details class="acc"><summary><b>Módulo 9 – Planejamento Estratégico</b></summary>
+        <p>Como identificar o nicho de mercado ideal.<br>
+        Definição da proposta única de valor.<br>
+        Elaboração de um plano de negócios odontológico.<br>
+        Estratégias de crescimento e expansão.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+  <!-- CURSO / MÓDULOS -->
+  <section id="curso">
+    <div class="container">
+      <h2 class="title">O que você vai aprender</h2>
+      <p class="subtitle">Conteúdo direto ao ponto para abrir sua clínica: da validação do ponto até a operação rodando no piloto automático.</p>
+      <div class="track reveal">
+        <div class="card" data-tilt>
+          <div class="icon">📍</div>
+          <h4>Ponto & estrutura</h4>
+          <p>Checklist de localização, fluxo, layout e compra de equipamentos.</p>
+        </div>
+        <div class="card" data-tilt>
+          <div class="icon">💸</div>
+          <h4>Financeiro</h4>
+          <p>Plano de investimentos, DRE, precificação e metas por cadeira.</p>
+        </div>
+        <div class="card" data-tilt>
+          <div class="icon">🤝</div>
+          <h4>Comercial</h4>
+          <p>Scripts, jornada do lead, fechamento e indicadores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VÍDEOS (aba) -->
+  <section id="videos">
+    <div class="container">
+      <h2 class="title">Conteúdo em vídeo</h2>
+      <div class="tabs" id="videoTabs">
+        <button class="tab active" data-tab="a">Aulas</button>
+        <button class="tab" data-tab="b">Depoimentos</button>
+        <button class="tab" data-tab="c">Lives/Clipes</button>
+        <a class="tab" href="https://www.instagram.com/klubodontologia/" target="_blank">Instagram</a>
+      </div>
+      <div class="video-grid" id="videoGrid">
+        <iframe src="https://www.youtube.com/embed/ysz5S6PUM-U" title="aula 1" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" title="aula 2" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="aula 3" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSESSORIA / MENTORIA -->
+  <section id="mentoria">
+    <div class="container">
+      <div class="strip reveal">
+        <div>
+          <h3 style="margin:0 0 6px">Mentoria & Assessoria KLÜB</h3>
+          <p style="margin:0;opacity:.9">Acompanhamento quinzenal, revisão de planilhas e suporte na tomada de decisão até sua inauguração.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="https://wa.me/5511999999999?text=Quero%20mentoria%20para%20abrir%20minha%20clínica" target="_blank" rel="noreferrer">Quero mentoria</a>
+          <a class="btn btn-ghost" href="#inscricao">Ver planos</a>
+        </div>
+      </div>
+      <div class="pricing reveal">
+        <div class="card price-card" data-tilt>
+          <span class="ribbon">Mais popular</span>
+          <h4>Curso Completo</h4>
+          <p><span class="big">R$ 1.997</span> à vista</p>
+          <ul>
+            <li>+ 40 aulas gravadas</li>
+            <li>Planilhas e modelos</li>
+            <li>Comunidade de alunos</li>
+          </ul>
+          <a class="btn" href="#inscricao">Garantir minha vaga</a>
+        </div>
+        <div class="card price-card" data-tilt>
+          <h4>Curso + Mentoria</h4>
+          <p><span class="big">R$ 4.990</span> em até 10x</p>
+          <ul>
+            <li>Curso completo</li>
+            <li>Mentorias quinzenais por 3 meses</li>
+            <li>Revisão de plano e metas</li>
+          </ul>
+          <a class="btn" href="#inscricao">Aplicar para mentoria</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="title">Perguntas frequentes</h2>
+      <div class="faq reveal">
+        <details class="acc"><summary>Não tenho experiência com gestão. Serve para mim?</summary><p>Sim. O método foi criado para iniciantes. Você recebe modelos práticos e suporte.</p></details>
+        <details class="acc"><summary>Em quanto tempo consigo abrir?</summary><p>Alunos costumam abrir entre 60 e 120 dias, dependendo da obra e licenças.</p></details>
+        <details class="acc"><summary>Como funcionam as mentorias?</summary><p>Encontros ao vivo, tira-dúvidas, revisão de números e plano de ação para as próximas 2 semanas.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSCRIÇÃO -->
+  <section id="inscricao">
+    <div class="container">
+      <h2 class="title">Pronto para tirar sua clínica do papel?</h2>
+      <p class="subtitle">Preencha e receba uma avaliação do seu momento + condições especiais desta turma.</p>
+      <form class="card reveal" onsubmit="event.preventDefault();alert('Enviado! Em produção, integrar com seu CRM.');" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <label>Nome<br><input required type="text" placeholder="Seu nome" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #e5e7eb"></label>
+        <label>WhatsApp<br><input required type="tel" placeholder="(00) 00000-0000" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #e5e7eb"></label>
+        <label style="grid-column:1/-1">Mensagem<br><textarea required rows="4" placeholder="Conte seu momento e prazo para abrir" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #e5e7eb"></textarea></label>
+        <button class="btn" style="grid-column:1/-1">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="cols">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <img src="Logo%20Klub.png.png" alt="KLÜB" style="height:44px">
+            <b>KLÜB Academy</b>
+          </div>
+          <p style="opacity:.85">Cursos e assessoria para dentistas abrirem clínicas modernas e lucrativas.</p>
+        </div>
+        <div>
+          <b>Explorar</b>
+          <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px">
+            <li><a href="#curso">O Curso</a></li>
+            <li><a href="#videos">Vídeos</a></li>
+            <li><a href="#mentoria">Mentoria</a></li>
+            <li><a href="#inscricao">Inscrição</a></li>
+          </ul>
+        </div>
+        <div>
+          <b>Redes</b>
+          <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px">
+            <li><a href="https://www.instagram.com/klubodontologia/" target="_blank" rel="noreferrer">Instagram</a></li>
+            <li><a href="https://wa.me/5511999999999" target="_blank" rel="noreferrer">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="credits">
+        <small>© <span id="year"></span> KLÜB Academy. Todos os direitos reservados.</small>
+        <small>Projeto demo — substitua preços/links finais.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY BAR -->
+  <div class="sticky" id="stickyBar">
+    <span>Próxima turma em <b id="dd"></b>d <b id="hh"></b>h <b id="mm"></b>m</span>
+    <a class="btn" href="#inscricao">Garantir minha vaga</a>
+  </div>
+
+  <script>
+    // Helpers
+    const $ = (s,el=document)=>el.querySelector(s); const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+    $('#year').textContent = new Date().getFullYear();
+
+    // Active link on scroll
+    const links=$$('.nav-links a');
+    const secs=['#curso','#videos','#mentoria','#faq','#inscricao'];
+    const setActive=()=>{const pos=scrollY+100;secs.forEach(id=>{const el=$(id);const a=$(`.nav-links a[href="${id}"]`);if(!el||!a)return;const v=pos>=el.offsetTop&&pos<el.offsetTop+el.offsetHeight;a.classList.toggle('active',v);})};
+    document.addEventListener('scroll',setActive); setActive();
+
+    // Particles (hero background — leve para performance)
+    const cv=$('#particles');const ctx=cv.getContext('2d');
+    let w,h,px=[];function resize(){w=cv.width=innerWidth;h=cv.height=innerHeight;px=Array.from({length:90},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:Math.random()*2+1}));}
+    window.addEventListener('resize',resize); resize();
+    (function anim(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(122,162,59,.7)';px.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});requestAnimationFrame(anim);})();
+
+    // Reveal on scroll
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.25});
+    $$('.reveal').forEach(el=>io.observe(el));
+
+    // Tilt effect
+    $$('[data-tilt]').forEach(card=>{let rAF;card.addEventListener('mousemove',e=>{const b=card.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5;const y=(e.clientY-b.top)/b.height-.5;cancelAnimationFrame(rAF);rAF=requestAnimationFrame(()=>{card.style.transform=`rotateX(${y*-6}deg) rotateY(${x*6}deg) translateY(-2px)`;});});card.addEventListener('mouseleave',()=>card.style.transform='');});
+
+    // Banner carousel
+    const track=$('#bannerTrack'); const dotsWrap=$('#bannerDots'); const slides=$$('#bannerTrack .banner-slide');
+    let bi=0; slides.forEach((_,i)=>{const b=document.createElement('button');b.addEventListener('click',()=>show(i));dotsWrap.appendChild(b);});
+    const dots=$$('#bannerDots button'); dots[0].classList.add('active');
+    function show(i){dots[bi].classList.remove('active');bi=i;dots[bi].classList.add('active');track.style.transform=`translateX(-${bi*100}%)`;}
+    setInterval(()=>show((bi+1)%slides.length),4000);
+
+    // Video tabs
+    const grid=$('#videoGrid');
+    const videos={
+      a:["https://www.youtube.com/embed/ysz5S6PUM-U","https://www.youtube.com/embed/ScMzIvxBSi4","https://www.youtube.com/embed/dQw4w9WgXcQ"],
+      b:["https://www.youtube.com/embed/tgbNymZ7vqY","https://www.youtube.com/embed/oHg5SJYRHA0","https://www.youtube.com/embed/2vjPBrBU-TM"],
+      c:["https://www.youtube.com/embed/aqz-KE-bpKQ","https://www.youtube.com/embed/hTWKbfoikeg","https://www.youtube.com/embed/e-ORhEE9VVg"]
+    };
+    $$('#videoTabs .tab[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{ $$('#videoTabs .tab').forEach(t=>t.classList.remove('active')); tab.classList.add('active'); const k=tab.dataset.tab; grid.innerHTML=videos[k].map(u=>`<iframe src="${u}" allowfullscreen></iframe>`).join(''); }));
+
+    // Sticky countdown (próxima turma em 20 dias)
+    const end=new Date(Date.now()+20*24*60*60*1000);
+    const dd=$('#dd'),hh=$('#hh'),mm=$('#mm');
+    setInterval(()=>{const d=end-new Date();const days=Math.max(0,Math.floor(d/86400000));const hrs=Math.max(0,Math.floor(d%86400000/3600000));const mins=Math.max(0,Math.floor(d%3600000/60000));dd.textContent=days;hh.textContent=hrs;mm.textContent=mins;},1000);
+  </script>
+</body>
+</html>
